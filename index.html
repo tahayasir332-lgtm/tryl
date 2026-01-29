@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Khair Khadda Kabab Sajji & BBQ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FFF8E1; color: #3E2723; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .modal-enter { animation: modalFadeIn 0.3s ease-out; }
+        @keyframes modalFadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .page-section { min-height: 80vh; }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header -->
+    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-black/30 backdrop-blur-sm py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+                <div class="bg-[#D32F2F] text-white p-2 rounded-lg font-bold shadow-sm">AK</div>
+                <h1 id="nav-title" class="font-bold text-xl font-serif text-white transition-colors">Al-Khair</h1>
+            </div>
+            <nav class="hidden md:flex gap-8 items-center">
+                <button onclick="showPage('home')" class="nav-link font-bold text-sm uppercase tracking-widest text-white hover:text-orange-300">Home</button>
+                <button onclick="showPage('menu')" class="nav-link font-bold text-sm uppercase tracking-widest text-white hover:text-orange-300">Menu</button>
+                <button onclick="showPage('gallery')" class="nav-link font-bold text-sm uppercase tracking-widest text-white hover:text-orange-300">Gallery</button>
+                <button onclick="showPage('contact')" class="nav-link font-bold text-sm uppercase tracking-widest text-white hover:text-orange-300">Contact</button>
+                <button onclick="toggleCart()" class="relative p-2 bg-[#D32F2F] text-white rounded-full hover:scale-110 transition-transform">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-orange-500 text-white text-[10px] rounded-full w-5 h-5 hidden items-center justify-center border-2 border-white">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Pages Container -->
+    <main id="main-content">
+        <!-- Home Page -->
+        <section id="page-home" class="page-section relative h-screen flex items-center justify-center overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=1920" class="absolute inset-0 w-full h-full object-cover" alt="Hero">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/60"></div>
+            <div class="relative z-10 text-center text-white px-4 max-w-4xl">
+                <span class="inline-block px-4 py-1 bg-orange-500 rounded-full text-sm font-bold uppercase tracking-widest mb-4 animate-bounce">Samanabad's Best</span>
+                <h1 class="text-5xl md:text-8xl font-bold font-serif mb-6 leading-tight">Authentic <br><span class="text-orange-400">Sajji & BBQ</span></h1>
+                <p class="text-xl md:text-2xl mb-10 text-white/90 font-light">Traditional flavors slow-cooked since 1995.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showPage('menu')" class="bg-[#D32F2F] px-10 py-4 rounded-lg font-bold hover:bg-red-800 transition-all text-lg shadow-lg">Order Now</button>
+                    <button onclick="toggleAIModal()" class="bg-[#FF9800] px-10 py-4 rounded-lg font-bold hover:bg-orange-600 transition-all text-lg shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i> AI Meal Planner
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Page -->
+        <section id="page-menu" class="page-section hidden pt-32 pb-20 container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h3 class="text-[#FF9800] font-bold uppercase tracking-wider mb-2">Our Specialities</h3>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-[#3E2723] font-serif">Full Menu</h2>
+                <div class="h-1 w-24 bg-[#D32F2F] mt-4 rounded-full mx-auto"></div>
+            </div>
+            <div id="menu-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </section>
+
+        <!-- Gallery Page -->
+        <section id="page-gallery" class="page-section hidden pt-32 pb-20 container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-serif">Our Gallery</h2>
+                <div class="h-1 w-24 bg-[#D32F2F] mt-4 rounded-full mx-auto"></div>
+            </div>
+            <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="page-contact" class="page-section hidden pt-32 pb-20 container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-white p-12 rounded-[2rem] shadow-sm">
+                    <h3 class="text-3xl font-bold font-serif mb-6">Visit Us</h3>
+                    <p class="mb-4"><strong>Address:</strong> 194 N Ghazali Rd, Samanabad Town, Lahore</p>
+                    <p class="mb-8"><strong>Phone:</strong> +92 300 1234567</p>
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=800" class="rounded-2xl w-full h-64 object-cover">
+                </div>
+                <div class="bg-orange-50 p-12 rounded-[2rem]">
+                    <h3 class="text-3xl font-bold mb-6 font-serif">Book a Table</h3>
+                    <input type="text" placeholder="Your Name" class="w-full p-4 mb-4 rounded-xl border border-orange-200">
+                    <input type="date" class="w-full p-4 mb-4 rounded-xl border border-orange-200">
+                    <button class="w-full bg-[#D32F2F] text-white py-4 rounded-xl font-bold" onclick="alert('Table Request Sent!')">Reserve Now</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AI Modal -->
+    <div id="ai-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-md" onclick="toggleAIModal()"></div>
+        <div class="relative bg-white w-full max-w-lg rounded-[2.5rem] overflow-hidden shadow-2xl modal-enter">
+            <div class="p-8 bg-gradient-to-r from-red-600 to-red-800 text-white flex justify-between items-center">
+                <h2 class="text-2xl font-bold font-serif">✨ Al-Khair Smart Waiter</h2>
+                <button onclick="toggleAIModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="p-8 bg-gray-50 max-h-[70vh] overflow-y-auto" id="ai-content">
+                <p class="mb-4 text-gray-600">What are you feeling today?</p>
+                <textarea id="ai-input" class="w-full p-4 rounded-2xl border-2 mb-4 h-32 focus:border-red-500 outline-none" placeholder="e.g., I want something spicy for 4 people..."></textarea>
+                <button onclick="askAI()" id="ai-btn" class="w-full bg-[#D32F2F] text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2">
+                    <i data-lucide="sparkles"></i> Get Recommendations
+                </button>
+                <div id="ai-result" class="mt-6 hidden bg-white p-6 rounded-2xl border-l-4 border-red-500 shadow-sm whitespace-pre-wrap text-sm leading-relaxed"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Modal -->
+    <div id="recipe-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-md" onclick="closeRecipe()"></div>
+        <div class="relative bg-white w-full max-w-2xl rounded-[2rem] overflow-hidden shadow-2xl modal-enter">
+            <div class="p-6 bg-orange-500 text-white flex justify-between items-center">
+                <h3 id="recipe-title" class="text-2xl font-bold">Chef's Secret</h3>
+                <button onclick="closeRecipe()"><i data-lucide="x"></i></button>
+            </div>
+            <div id="recipe-body" class="p-8 max-h-[60vh] overflow-y-auto whitespace-pre-wrap font-serif text-gray-700 leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-[120] hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-md" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white p-8 shadow-2xl flex flex-col">
+            <div class="flex justify-between items-center mb-8 border-b pb-4">
+                <h2 class="text-2xl font-bold font-serif">Your Order</h2>
+                <button onclick="toggleCart()"><i data-lucide="x"></i></button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto space-y-4"></div>
+            <div class="border-t pt-6 mt-6">
+                <div class="flex justify-between text-2xl font-bold mb-6">
+                    <span>Total</span>
+                    <span id="cart-total" class="text-red-600">PKR 0</span>
+                </div>
+                <button onclick="confirmOrder()" class="w-full bg-[#D32F2F] text-white py-4 rounded-xl font-bold">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-[#2C1810] text-white py-16 text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold mb-2">Al-Khair</h2>
+            <p class="opacity-70 mb-8 italic">Authentic Sajji since 1995.</p>
+            <p class="text-xs opacity-30">&copy; 2024 Al-Khair Restaurant. All rights reserved.</p>
+            <button onclick="adminLogin()" class="mt-8 text-[10px] opacity-20 hover:opacity-100 transition-opacity">Staff Portal</button>
+        </div>
+    </footer>
+
+    <script>
+        const apiKey = ""; 
+        
+        const INITIAL_MENU = [
+            { id: 1, name: "Special Mutton Sajji", price: 3200, description: "Succulent mutton leg slow-cooked with secret spices.", image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&q=80&w=600" },
+            { id: 2, name: "Chicken Khadda Kabab", price: 1800, description: "Stuffed chicken cooked underground in a clay pit.", image: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&q=80&w=600" },
+            { id: 3, name: "Seekh Kabab Platter", price: 1200, description: "Perfectly minced meat skewers grilled over charcoal.", image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=80&w=600" },
+            { id: 4, name: "Roghni Naan", price: 120, description: "Soft bread topped with sesame seeds and butter.", image: "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&q=80&w=600" },
+            { id: 5, name: "Mutton Karahi", price: 2800, description: "Classic Lahori style mutton curry.", image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=600" },
+            { id: 6, name: "Malai Boti", price: 1100, description: "Creamy chicken chunks grilled to perfection.", image: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&q=80&w=600" }
+        ];
+
+        let cart = [];
+
+        window.onload = () => {
+            lucide.createIcons();
+            renderMenu();
+            renderGallery();
+            
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                const title = document.getElementById('nav-title');
+                const links = document.querySelectorAll('.nav-link');
+                if (window.scrollY > 50) {
+                    nav.className = "fixed top-0 w-full z-50 transition-all duration-300 bg-white shadow-md py-2";
+                    title.classList.replace('text-white', 'text-[#3E2723]');
+                    links.forEach(l => l.classList.replace('text-white', 'text-[#3E2723]'));
+                } else {
+                    nav.className = "fixed top-0 w-full z-50 transition-all duration-300 bg-black/30 backdrop-blur-sm py-4";
+                    title.classList.replace('text-[#3E2723]', 'text-white');
+                    links.forEach(l => l.classList.replace('text-[#3E2723]', 'text-white'));
+                }
+            });
+        };
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = INITIAL_MENU.map(item => `
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-orange-50 flex flex-col">
+                    <img src="${item.image}" class="h-64 w-full object-cover">
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-xl">${item.name}</h3>
+                            <span class="text-red-600 font-bold">PKR ${item.price}</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-6 flex-1">${item.description}</p>
+                        <div class="flex gap-2">
+                            <button onclick="addToCart(${item.id})" class="flex-1 bg-[#D32F2F] text-white py-3 rounded-xl font-bold hover:bg-red-800 transition-colors">Add to Cart</button>
+                            <button onclick="getRecipe('${item.name}')" class="p-3 bg-orange-50 text-orange-600 rounded-xl hover:bg-orange-100"><i data-lucide="chef-hat"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderGallery() {
+            const images = [
+                "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=800",
+                "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=800",
+                "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=800",
+                "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&q=80&w=800",
+                "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&q=80&w=800",
+                "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=80&w=800",
+                "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&q=80&w=800",
+                "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&q=80&w=800"
+            ];
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = images.map(src => `<img src="${src}" class="rounded-2xl aspect-square object-cover shadow-sm hover:scale-105 transition-transform">`).join('');
+        }
+
+        function addToCart(id) {
+            const item = INITIAL_MENU.find(i => i.id === id);
+            cart.push({ ...item, cartId: Date.now() });
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function updateCartUI() {
+            const count = document.getElementById('cart-count');
+            count.innerText = cart.length;
+            count.style.display = cart.length > 0 ? 'flex' : 'none';
+
+            const itemsDiv = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                itemsDiv.innerHTML = '<p class="text-center text-gray-400 py-20">Your cart is empty</p>';
+            } else {
+                itemsDiv.innerHTML = cart.map(item => `
+                    <div class="flex justify-between items-center bg-gray-50 p-4 rounded-xl">
+                        <div><div class="font-bold">${item.name}</div><div class="text-red-600 font-bold">PKR ${item.price}</div></div>
+                        <button onclick="removeFromCart(${item.cartId})" class="text-gray-400 hover:text-red-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+            const total = cart.reduce((s, i) => s + i.price, 0);
+            document.getElementById('cart-total').innerText = `PKR ${total}`;
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(i => i.cartId !== cartId);
+            updateCartUI();
+        }
+
+        function toggleCart(forceOpen = false) {
+            const drawer = document.getElementById('cart-drawer');
+            if (forceOpen) drawer.classList.remove('hidden');
+            else drawer.classList.toggle('hidden');
+        }
+
+        function confirmOrder() {
+            if (cart.length === 0) return;
+            alert("Order Confirmed! Delivering to Samanabad soon.");
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        async function callGemini(prompt, system) {
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        systemInstruction: { parts: [{ text: system }] }
+                    })
+                });
+                const data = await response.json();
+                return data.candidates?.[0]?.content?.parts?.[0]?.text;
+            } catch (err) {
+                return "The server is temporarily unavailable. Please try again later.";
+            }
+        }
+
+        async function askAI() {
+            const input = document.getElementById('ai-input').value;
+            if (!input) return;
+            
+            const btn = document.getElementById('ai-btn');
+            const resultDiv = document.getElementById('ai-result');
+            
+            btn.innerHTML = '<span>⌛</span> Chef is thinking...';
+            btn.disabled = true;
+            
+            const menuNames = INITIAL_MENU.map(m => m.name).join(", ");
+            const prompt = `Based on menu: ${menuNames}, help the user: "${input}"`;
+            const result = await callGemini(prompt, "You are a helpful waiter at Al-Khair.");
+            
+            resultDiv.innerText = result;
+            resultDiv.classList.remove('hidden');
+            btn.innerHTML = '<i data-lucide="sparkles"></i> Get Recommendations';
+            btn.disabled = false;
+            lucide.createIcons();
+        }
+
+        async function getRecipe(dish) {
+            const modal = document.getElementById('recipe-modal');
+            const body = document.getElementById('recipe-body');
+            document.getElementById('recipe-title').innerText = dish;
+            modal.classList.remove('hidden');
+            body.innerHTML = '✨ Shhh! Our Chef is writing down the secret recipe...';
+            
+            const result = await callGemini(`Write a recipe for ${dish}`, "You are a Master Chef sharing secrets.");
+            body.innerText = result;
+        }
+
+        function closeRecipe() {
+            document.getElementById('recipe-modal').classList.add('hidden');
+        }
+
+        function toggleAIModal() {
+            const modal = document.getElementById('ai-modal');
+            modal.classList.toggle('hidden');
+            if(modal.classList.contains('hidden')) {
+                document.getElementById('ai-result').classList.add('hidden');
+                document.getElementById('ai-input').value = "";
+            }
+        }
+
+        function adminLogin() {
+            const pin = prompt("Enter Admin PIN:");
+            if (pin === '1234') {
+                alert("Staff Access Granted.");
+            }
+        }
+    </script>
+</body>
+</html>
